@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Demo | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2em;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: calc(100% - 20px);
+      padding: 12px 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      background: #fff;
+      color: #2575fc;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #e0e0e0;
+    }
+
+    #output {
+      margin-top: 25px;
+      font-size: 1.2em;
+      color: #fff;
+      min-height: 25px;
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Try Me!</h1>
+    <input type="text" id="userInput" placeholder="Type your message...">
+    <button onclick="showMessage()">Send</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function showMessage() {
+      const input = document.getElementById('userInput').value.trim();
+      const output = document.getElementById('output');
+
+      if(!input) {
+        output.textContent = "⚠️ Please type something first!";
+      } else {
+        output.textContent = `✨ You typed: "${input}"`;
+      }
+
+      // Optional: clear input after showing message
+      document.getElementById('userInput').value = '';
+    }
+  </script>
+</body>
+</html>
